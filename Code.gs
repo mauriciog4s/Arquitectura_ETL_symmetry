@@ -1154,9 +1154,13 @@ function generarIdBioStar_(fechaIso, cedula, usrCrudo, dev, evento) {
   const claveDisp = extraerSerialDispositivo_(dev) || limpiar_(dev).toLowerCase();
   const clave = `BIOSTAR|${fechaIso}|${idUsr}|${claveDisp}|${limpiar_(evento).toLowerCase()}`;
   const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, clave, Utilities.Charset.UTF_8);
-  let acc = 0n;
-  for (let i = 0; i < 8; i++) acc = (acc << 8n) | BigInt(bytes[i] & 0xff);
-  return String(900000000000000000n + (acc % 100000000000000000n));
+  let hi = 0, lo = 0;
+  for (let i = 0; i < 8; i++) {
+    const vLo = lo * 256 + (bytes[i] & 0xff);
+    lo = vLo % 1000000000;
+    hi = (hi * 256 + Math.floor(vLo / 1000000000)) % 100000000;
+  }
+  return '9' + String(hi).padStart(8, '0') + String(lo).padStart(9, '0');
 }
 
 const MESES = {

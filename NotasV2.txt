@@ -4,4 +4,3 @@ el objetivo es poder acercar lo que genera este sisitema a lo quetenemos actualm
 nuevo control de acceso para esto adjunto un archivo de ejemplo de los datos que entrega este CSV, nota: la columan user concatena el numero de cedula y el nombre del usuario
 2. para que me puedas ayudar con esta novedad he cargado un CSV (REPORTE SYMMETRY PRUEBA) con la nueva estrucutura de datos de los reportes de este sisitema para qeu  me ayudaes a ajustar el script y funcione con estos reportes del sistema 
 
-Error de sintaxis ParseError: Unexpected token ILLEGAL, línea 1157, archivo Código.gs

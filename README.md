@@ -75,7 +75,7 @@ El nuevo `Code.gs` conserva intacta la máquina de estados, el esquema de 11 col
 3. **Generación determinística de `id_transaccion` (`generarIdBioStar_`)**:
    - Calcula `SHA-256` (`Utilities.computeDigest`) sobre la clave canónica:
      `BIOSTAR|<fecha_hora>|<cedula_o_usuario>|<serial_dispositivo>|<evento_normalizado>`
-   - Toma los primeros 8 bytes sin signo usando `BigInt` y proyecta el resultado al rango **`900000000000000000` – `999999999999999999`** (18 dígitos positivos, menor que `INT64_MAX` y compatible con `/^\d{1,18}$/`).
+   - Toma los primeros 8 bytes sin signo usando aritmética entera en dos bloques decimales (`hi` de 8 dígitos y `lo` de 9 dígitos, base `1e9`, compatible con el parser de Apps Script) y proyecta el resultado al rango **`900000000000000000` – `999999999999999999`** (18 dígitos positivos, menor que `INT64_MAX` y compatible con `/^\d{1,18}$/`).
    - Garantiza **cero colisión** con los IDs de Symmetry (8–9 dígitos) y **100 % de idempotencia** si se suben reportes semanales con fechas traslapadas (BigQuery los detecta en `ya_existian_bq`).
 4. **Resolución de `lugar` en 3 niveles (`construirMapaPuertasBioStar_` y `resolverLugarBioStar_`)**:
    - **Nivel 1**: Usa `Door` de la misma fila si viene diligenciado.
