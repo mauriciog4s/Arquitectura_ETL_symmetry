@@ -1,0 +1,4 @@
+1. Este sisitema ETL se encarga de tomar unos reportes de una carpeta y demas, creo que el flujo se explica con el codigo pero tenemos una nueva implementacion 
+que de alguna manera debemos ajustar a este nuevo sistema de control de acceso.
+el objetivo es poder acercar lo que genera este sisitema a lo quetenemos actualmente, la dimanica es la misma, una persona agrega el reporte CSV con el formato de el 
+nuevo control de acceso para esto adjunto un archivo de ejemplo de los datos que entrega este CSV, nota: la columan user concatena el numero de cedula y el nombre del usuario
