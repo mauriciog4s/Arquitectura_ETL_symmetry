@@ -2,4 +2,4 @@
 que de alguna manera debemos ajustar a este nuevo sistema de control de acceso.
 el objetivo es poder acercar lo que genera este sisitema a lo quetenemos actualmente, la dimanica es la misma, una persona agrega el reporte CSV con el formato de el 
 nuevo control de acceso para esto adjunto un archivo de ejemplo de los datos que entrega este CSV, nota: la columan user concatena el numero de cedula y el nombre del usuario
-2. para que me puedas ayudar con esta novedad he cargado un CSV con la nueva estrucutura de datos de los reportes de este sisitema para qeu  me ayudaes a ajustar el script y funcione con estos reportes del sistema 
+2. para que me puedas ayudar con esta novedad he cargado un CSV (REPORTE SYMMETRY PRUEBA) con la nueva estrucutura de datos de los reportes de este sisitema para qeu  me ayudaes a ajustar el script y funcione con estos reportes del sistema 
