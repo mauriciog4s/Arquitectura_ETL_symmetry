@@ -3,148 +3,632 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<title>Portal ETL Symmetry</title>
+<title>Portal ETL Control de Acceso · G4S</title>
+<link rel="icon" href="https://www.g4s.com/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="https://www.g4s.com/favicon.ico" type="image/x-icon">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f6f6f4; --surface: #fcfcfb; --surface-2: #f0efec; --border: #e2e1dc;
-    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
-    --accent: #2a78d6; --series-1: #2a78d6; --series-2: #eb6834;
-    --good: #0ca30c; --good-bg: #e6f5e6; --warn: #b77800; --warn-bg: #fdf3dc;
-    --crit: #d03b3b; --crit-bg: #fbe9e9; --info: #2a78d6; --info-bg: #e8f1fc;
-    --radius: 10px;
+    --g4s-red: #E4002B;
+    --g4s-red-hover: #C80025;
+    --royal-blue: #10253F;
+    --royal-blue-hover: #183558;
+    --champagne: #CCB9AB;
+    --cool-grey: #97999B;
+    --banner-bg: #222D3F;
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: rgba(151, 153, 155, 0.25);
+    --border-strong: rgba(16, 37, 63, 0.16);
+    --text: #10253F;
+    --text-2: #4A5568;
+    --muted: #97999B;
+    --accent: #E4002B;
+    --series-1: #10253F;
+    --series-2: #E4002B;
+    --good: #059669;
+    --good-bg: #ECFDF5;
+    --warn: #D97706;
+    --warn-bg: #FFFBEB;
+    --crit: #E4002B;
+    --crit-bg: #FEF2F2;
+    --info: #10253F;
+    --info-bg: #EEF2F7;
+    --radius: 12px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #121211; --surface: #1a1a19; --surface-2: #262624; --border: #33332f;
-      --text: #ffffff; --text-2: #c3c2b7; --muted: #8f8e86;
-      --accent: #3987e5; --series-1: #3987e5; --series-2: #d95926;
-      --good: #3fc43f; --good-bg: #16301a; --warn: #fab219; --warn-bg: #342a12;
-      --crit: #ef6b6b; --crit-bg: #3a1c1c; --info: #6da7ec; --info-bg: #17263a;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #121211; --surface: #1a1a19; --surface-2: #262624; --border: #33332f;
-    --text: #ffffff; --text-2: #c3c2b7; --muted: #8f8e86;
-    --accent: #3987e5; --series-1: #3987e5; --series-2: #d95926;
-    --good: #3fc43f; --good-bg: #16301a; --warn: #fab219; --warn-bg: #342a12;
-    --crit: #ef6b6b; --crit-bg: #3a1c1c; --info: #6da7ec; --info-bg: #17263a;
-  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
-  header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
-  .sub { color: var(--text-2); font-size: 13px; }
-  .links { display: flex; gap: 14px; font-size: 13px; flex-wrap: wrap; margin-top: 4px; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(16, 37, 63, 0.04) 0%, transparent 55%),
+      radial-gradient(circle at 85% 90%, rgba(228, 0, 43, 0.03) 0%, transparent 45%),
+      linear-gradient(to right, rgba(16, 37, 63, 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 37, 63, 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    color: var(--text);
+    font-family: 'Gill Sans Light', 'Gill Sans', 'Gill Sans MT', Calibri, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.45;
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbars minimalistas G4S */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #97999B; }
+
+  a { color: var(--royal-blue); text-decoration: none; font-weight: 600; transition: color .15s; }
+  a:hover { color: var(--g4s-red); text-decoration: underline; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 18px 54px; }
+
+  /* Banner corporativo panorámico G4S */
+  .g4s-panoramic-banner {
+    position: relative;
+    height: 92px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, #1E283A 0%, #222D3F 28%, #263246 65%, #1D2738 100%);
+    box-shadow: 0 14px 32px -12px rgba(16, 37, 63, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    gap: 20px;
+  }
+  .g4s-banner-facets {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .g4s-banner-accent {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--g4s-red) 0%, rgba(228, 0, 43, 0.85) 55%, var(--royal-blue) 100%);
+  }
+  .g4s-banner-left {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    min-width: 0;
+  }
+  .g4s-banner-logo-mask {
+    height: 62px;
+    width: 136px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 80%, transparent 100%);
+  }
+  .g4s-banner-logo-mask img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .g4s-logo-fallback {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 20px;
+  }
+  .g4s-logo-fallback i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--g4s-red);
+  }
+  .g4s-banner-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .g4s-banner-titles { display: flex; flex-direction: column; min-width: 0; }
+  .g4s-eyebrow {
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--champagne);
+    margin-bottom: 2px;
+  }
+  .g4s-banner-sub {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.11em;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .g4s-banner-right {
+    position: relative;
+    z-index: 2;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .g4s-slogan {
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .g4s-slogan sup { font-size: 8.5px; font-weight: 400; margin-left: 2px; }
+  .g4s-slogan-sub {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    margin-top: 3px;
+    max-width: 390px;
+  }
+
+  /* Cabecera operativa */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 0 2px;
+  }
+  .head-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--cool-grey);
+    margin-bottom: 2px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: 0.01em;
+    color: var(--royal-blue);
+  }
+  .sub { color: var(--text-2); font-size: 12.5px; font-weight: 400; }
+  .links { display: flex; gap: 16px; font-size: 12px; flex-wrap: wrap; margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
   .acciones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  button { font: inherit; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-  button:hover { background: var(--surface-2); }
-  button.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button.primario:hover { filter: brightness(1.08); }
+
+  /* Botones corporativos */
+  button {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--royal-blue);
+    padding: 8px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: #F9FAFB; border-color: rgba(16, 37, 63, 0.35); }
+  button:active { transform: scale(0.99); }
+  button.primario {
+    background: var(--g4s-red);
+    border-color: var(--g4s-red);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px -4px rgba(228, 0, 43, 0.45);
+  }
+  button.primario:hover { background: var(--g4s-red-hover); border-color: var(--g4s-red-hover); }
+  button.navy {
+    background: var(--royal-blue);
+    border-color: var(--royal-blue);
+    color: #FFFFFF;
+  }
+  button.navy:hover { background: var(--royal-blue-hover); border-color: var(--royal-blue-hover); }
   button:disabled { opacity: .55; cursor: wait; }
-  button.mini { padding: 3px 10px; font-size: 12px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 13px; }
-  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .ok { color: var(--good); background: var(--good-bg); }
-  .warn { color: var(--warn); background: var(--warn-bg); }
-  .crit { color: var(--crit); background: var(--crit-bg); }
-  .info { color: var(--info); background: var(--info-bg); }
-  .neutro { color: var(--text-2); background: var(--surface-2); }
-  .aviso { padding: 10px 14px; border-radius: var(--radius); margin-bottom: 12px; font-size: 13.5px; }
-  .aviso .sub { font-size: 12px; }
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-  .kpi .v { font-size: 26px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .kpi .l { color: var(--text-2); font-size: 12.5px; }
-  .kpi .s { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .barra { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-top: 8px; }
-  .barra > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-  .actual { margin-bottom: 16px; }
-  .actual h2, .panel h2 { font-size: 15px; margin: 0 0 4px; }
-  .pasos { display: flex; gap: 0; margin: 16px 0 12px; overflow-x: auto; }
-  .paso { flex: 1; min-width: 92px; text-align: center; position: relative; font-size: 12.5px; color: var(--muted); }
-  .paso .c { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center;
-    border: 2px solid var(--border); background: var(--surface); font-weight: 700; font-size: 13px; position: relative; z-index: 1; }
-  .paso::after { content: ""; position: absolute; top: 14px; left: calc(50% + 16px); right: calc(-50% + 16px); height: 2px; background: var(--border); }
+  button.mini { padding: 4px 10px; font-size: 10px; letter-spacing: 0.08em; border-radius: 5px; }
+
+  /* Pills & Badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .ok { color: var(--good); background: var(--good-bg); border: 1px solid rgba(5, 150, 105, 0.22); }
+  .warn { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(217, 119, 6, 0.22); }
+  .crit { color: var(--crit); background: var(--crit-bg); border: 1px solid rgba(228, 0, 43, 0.22); }
+  .info { color: var(--info); background: var(--info-bg); border: 1px solid rgba(16, 37, 63, 0.16); }
+  .neutro { color: var(--text-2); background: #F1F5F9; border: 1px solid rgba(151, 153, 155, 0.22); }
+
+  .aviso {
+    padding: 11px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .aviso .sub { font-size: 12px; margin-top: 2px; }
+
+  /* Tarjetas glassmorfismo G4S */
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); margin-bottom: 18px; }
+  .card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 10px 28px -12px rgba(16, 37, 63, 0.08),
+      0 1px 2px rgba(16, 37, 63, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 18px; right: 18px;
+    height: 2px;
+    background: var(--royal-blue);
+    opacity: 0.75;
+  }
+  .kpi.kpi-red::before { background: var(--g4s-red); }
+  .kpi.kpi-champagne::before { background: var(--champagne); }
+  .kpi.kpi-good::before { background: var(--good); }
+  .kpi .l {
+    color: var(--cool-grey);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+  .kpi .v {
+    font-size: 30px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--royal-blue);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .kpi .s { color: var(--text-2); font-size: 11.5px; margin-top: 5px; font-weight: 400; }
+
+  .barra { height: 5px; background: rgba(16, 37, 63, 0.08); border-radius: 999px; overflow: hidden; margin-top: 9px; }
+  .barra > i { display: block; height: 100%; background: linear-gradient(90deg, var(--royal-blue), var(--g4s-red)); border-radius: 999px; }
+
+  .actual { margin-bottom: 18px; }
+  .actual h2, .panel h2 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--royal-blue);
+    margin: 0 0 4px;
+  }
+
+  /* Stepper de 6 pasos */
+  .pasos { display: flex; gap: 0; margin: 18px 0 14px; overflow-x: auto; padding-bottom: 2px; }
+  .paso { flex: 1; min-width: 96px; text-align: center; position: relative; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); }
+  .paso .c {
+    width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 7px; display: grid; place-items: center;
+    border: 2px solid rgba(151, 153, 155, 0.35); background: #FFFFFF; font-weight: 700; font-size: 12px; position: relative; z-index: 1;
+  }
+  .paso::after { content: ""; position: absolute; top: 14px; left: calc(50% + 16px); right: calc(-50% + 16px); height: 2px; background: rgba(151, 153, 155, 0.25); }
   .paso:last-child::after { display: none; }
-  .paso.hecho { color: var(--text); }
-  .paso.hecho .c { background: var(--good); border-color: var(--good); color: #fff; }
+  .paso.hecho { color: var(--royal-blue); }
+  .paso.hecho .c { background: var(--good); border-color: var(--good); color: #FFFFFF; }
   .paso.hecho::after { background: var(--good); }
-  .paso.activo { color: var(--info); font-weight: 600; }
-  .paso.activo .c { border-color: var(--info); color: var(--info); animation: pulso 1.4s infinite; }
-  .paso.fallo { color: var(--crit); font-weight: 600; }
-  .paso.fallo .c { background: var(--crit); border-color: var(--crit); color: #fff; }
-  @keyframes pulso { 50% { box-shadow: 0 0 0 5px var(--info-bg); } }
-  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; font-size: 13px; }
-  .datos b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .datos span { color: var(--text-2); font-size: 12px; }
-  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 13px; }
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; overflow-x: auto; }
-  .tab { border: 0; background: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 14px; color: var(--text-2); white-space: nowrap; }
-  .tab:hover { background: none; color: var(--text); }
-  .tab.sel { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
-  .tab .n { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); margin-left: 4px; }
-  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  input, select { font: inherit; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+  .paso.activo { color: var(--royal-blue); font-weight: 600; }
+  .paso.activo .c { border-color: var(--royal-blue); color: var(--royal-blue); animation: pulso 1.4s infinite; }
+  .paso.fallo { color: var(--g4s-red); font-weight: 600; }
+  .paso.fallo .c { background: var(--g4s-red); border-color: var(--g4s-red); color: #FFFFFF; }
+  @keyframes pulso { 50% { box-shadow: 0 0 0 5px rgba(16, 37, 63, 0.14); } }
+
+  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px 16px; font-size: 13px; padding-top: 6px; border-top: 1px solid rgba(16, 37, 63, 0.06); }
+  .datos b { display: block; font-size: 16px; font-weight: 400; color: var(--royal-blue); font-variant-numeric: tabular-nums; }
+  .datos span { color: var(--cool-grey); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+  .msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; font-weight: 400; color: var(--royal-blue); }
+  .msg.crit { background: var(--crit-bg); border-color: rgba(228, 0, 43, 0.22); color: #9B1C1C; }
+
+  /* Tabs corporativas */
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border-strong); margin-bottom: 14px; overflow-x: auto; }
+  .tab {
+    border: 0;
+    background: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 10px 15px;
+    color: var(--cool-grey);
+    white-space: nowrap;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .tab:hover { background: none; color: var(--royal-blue); border-color: transparent; }
+  .tab.sel { color: var(--royal-blue); border-bottom-color: var(--g4s-red); }
+  .tab .n {
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(16, 37, 63, 0.07);
+    color: var(--royal-blue);
+    margin-left: 5px;
+  }
+  .tab.sel .n { background: rgba(228, 0, 43, 0.1); color: var(--g4s-red); }
+
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  input, select {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 7px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--royal-blue);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus { border-color: var(--royal-blue); box-shadow: 0 0 0 3px rgba(16, 37, 63, 0.08); }
   input { flex: 1; min-width: 180px; }
-  .tabla { overflow: auto; max-height: 560px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
-  th { position: sticky; top: 0; background: var(--surface-2); text-align: left; font-weight: 600; color: var(--text-2);
-    padding: 8px 10px; white-space: nowrap; z-index: 1; }
-  td { padding: 7px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+
+  /* Tablas corporativas */
+  .tabla {
+    overflow: auto;
+    max-height: 560px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+    box-shadow: 0 6px 20px -12px rgba(16, 37, 63, 0.12);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-weight: 400; }
+  th {
+    position: sticky;
+    top: 0;
+    background: #F8FAFC;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--royal-blue);
+    padding: 10px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-strong);
+    z-index: 1;
+  }
+  td { padding: 8px 12px; border-top: 1px solid rgba(16, 37, 63, 0.06); vertical-align: top; color: #1F2937; }
+  tbody tr:hover td { background: rgba(16, 37, 63, 0.02); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.nw { white-space: nowrap; }
   td.msgcol { min-width: 280px; }
-  @media (max-width: 600px) { .paso { min-width: 64px; font-size: 11.5px; } }
-  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
-  details summary { cursor: pointer; color: var(--accent); font-size: 12px; }
-  details pre { white-space: pre-wrap; word-break: break-word; font-size: 11.5px; background: var(--surface-2); padding: 8px; border-radius: 6px; margin: 6px 0 0; max-width: 700px; }
-  .vacio { padding: 28px; text-align: center; color: var(--muted); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  details summary { cursor: pointer; color: var(--royal-blue); font-size: 11.5px; font-weight: 600; }
+  details pre { white-space: pre-wrap; word-break: break-word; font-size: 11.5px; background: #F8FAFC; border: 1px solid var(--border); padding: 8px; border-radius: 6px; margin: 6px 0 0; max-width: 700px; }
+  .vacio { padding: 30px; text-align: center; color: var(--cool-grey); font-weight: 400; }
   .oculto { display: none !important; }
-  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
-    padding: 10px 16px; border-radius: 8px; font-size: 13px; max-width: 92vw; box-shadow: 0 6px 24px rgba(0,0,0,.2); z-index: 10; }
-  .cargando { color: var(--muted); padding: 40px; text-align: center; }
-  .dos { display: grid; gap: 12px; grid-template-columns: 2fr 1fr; }
+
+  /* Toast corporativo */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    background: #FFFFFF;
+    color: var(--royal-blue);
+    border: 1px solid var(--border-strong);
+    border-left: 3.5px solid var(--g4s-red);
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    max-width: 88vw;
+    box-shadow: 0 14px 32px -10px rgba(16, 37, 63, 0.22);
+    z-index: 9999;
+  }
+
+  /* Loader orbital G4S */
+  .cargando {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    color: var(--royal-blue);
+    gap: 14px;
+  }
+  .g4s-loader-wrap {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+  }
+  .g4s-orbit-cw {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(16, 37, 63, 0.1);
+    border-top-color: var(--g4s-red);
+    animation: orbitCW 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+  .g4s-orbit-ccw {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-bottom-color: var(--royal-blue);
+    animation: orbitCCW 1.9s linear infinite;
+  }
+  .g4s-orbit-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--g4s-red);
+  }
+  @keyframes orbitCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes orbitCCW { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+
+  /* Gráficas BigQuery */
+  .dos { display: grid; gap: 14px; grid-template-columns: 2fr 1fr; }
   @media (max-width: 800px) { .dos { grid-template-columns: 1fr; } }
-  .chart { display: flex; align-items: flex-end; gap: 2px; height: 180px; padding: 8px 0 0; border-bottom: 1px solid var(--border); }
-  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%; cursor: default; min-width: 4px; }
+  .chart { display: flex; align-items: flex-end; gap: 3px; height: 185px; padding: 10px 0 0; border-bottom: 1px solid var(--border-strong); }
+  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5px; height: 100%; cursor: default; min-width: 4px; }
   .col i { display: block; }
   .col i.s1 { background: var(--series-1); }
   .col i.s2 { background: var(--series-2); }
-  .col i.s0 { background: var(--muted); }
-  .col i:first-child { border-radius: 4px 4px 0 0; }
-  .col:hover i { filter: brightness(1.12); }
-  .ejes { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
-  .leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin: 6px 0 0; }
+  .col i.s0 { background: var(--champagne); }
+  .col i:first-child { border-radius: 3px 3px 0 0; }
+  .col:hover i { filter: brightness(1.15); }
+  .ejes { display: flex; justify-content: space-between; color: var(--cool-grey); font-size: 11px; margin-top: 6px; font-weight: 400; }
+  .leyenda { display: flex; gap: 16px; font-size: 11.5px; color: var(--text-2); margin: 8px 0 2px; font-weight: 400; }
   .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-  .hbar { display: grid; grid-template-columns: minmax(110px, 1.7fr) 1.3fr auto; gap: 8px; align-items: center; font-size: 12px; margin: 6px 0; }
-  .hbar .t { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; }
-  .hbar .t i { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
-  .hbar .lab { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    padding: 8px 10px; border-radius: 8px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.15); z-index: 20; }
-  .tip b { font-variant-numeric: tabular-nums; }
-  .filtros-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px 12px; margin: 10px 0 14px; align-items: end; }
-  .campo { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-2); }
-  .campo input, .campo select { flex: none; width: 100%; min-width: 0; }
-  .campo .chk { display: flex; align-items: center; gap: 6px; height: 34px; color: var(--text); font-size: 13px; }
+  .hbar { display: grid; grid-template-columns: minmax(110px, 1.7fr) 1.3fr auto; gap: 8px; align-items: center; font-size: 12px; margin: 7px 0; font-weight: 400; }
+  .hbar .t { height: 9px; background: rgba(16, 37, 63, 0.07); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .hbar .t i { display: block; height: 100%; background: linear-gradient(90deg, var(--royal-blue), #2A4B73); border-radius: 0 4px 4px 0; }
+  .hbar .lab { color: var(--royal-blue); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tip {
+    position: fixed;
+    pointer-events: none;
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    color: var(--royal-blue);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 400;
+    box-shadow: 0 12px 28px -8px rgba(16, 37, 63, 0.22);
+    z-index: 20;
+  }
+  .tip b { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* Filtros Ver registros */
+  .filtros-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 12px; margin: 12px 0 16px; align-items: end; }
+  .campo { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--royal-blue); }
+  .campo input, .campo select { flex: none; width: 100%; min-width: 0; text-transform: none; letter-spacing: normal; }
+  .campo .chk { display: flex; align-items: center; gap: 7px; height: 35px; color: var(--royal-blue); font-size: 12.5px; font-weight: 400; text-transform: none; letter-spacing: normal; }
   .campo .chk input { width: auto; flex: none; }
   .campo .btns { display: flex; gap: 8px; }
+
+  /* Marca de versión inferior derecha estilo Confiabilidad */
+  .portal-version {
+    position: fixed;
+    bottom: 8px;
+    right: 14px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--cool-grey);
+    letter-spacing: 1.2px;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @media (max-width: 720px) {
+    .g4s-panoramic-banner { height: 78px; padding: 0 16px; }
+    .g4s-banner-right, .g4s-banner-divider, .g4s-banner-titles { display: none; }
+    .paso { min-width: 66px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <!-- Banner Corporativo Panorámico G4S -->
+  <div class="g4s-panoramic-banner">
+    <svg class="g4s-banner-facets" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g4sFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="g4sFacetDark" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0e1624" stop-opacity="0.36" />
+          <stop offset="100%" stop-color="#0e1624" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon points="260,0 510,0 395,120 175,120" fill="url(#g4sFacetLight)" />
+      <polygon points="510,0 780,0 650,120 395,120" fill="url(#g4sFacetDark)" />
+      <polygon points="780,0 1050,0 930,120 650,120" fill="url(#g4sFacetLight)" />
+      <polygon points="970,0 1200,0 1200,120 870,120" fill="url(#g4sFacetDark)" />
+      <line x1="395" y1="120" x2="510" y2="0" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+      <line x1="650" y1="120" x2="780" y2="0" stroke="rgba(255,255,255,0.055)" stroke-width="1" />
+    </svg>
+    <div class="g4s-banner-accent"></div>
+
+    <div class="g4s-banner-left">
+      <div class="g4s-banner-logo-mask">
+        <img
+          src="https://www.appsheet.com/template/gettablefileurl?appName=APPFOTOS-6147552&tableName=FOTO&fileName=FOTO_Images%2F0d91903c.FOTOGRAFIA.193906.jpg"
+          alt="G4S An Allied Universal Company"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        >
+        <div class="g4s-logo-fallback"><i></i>G4S</div>
+      </div>
+      <div class="g4s-banner-divider"></div>
+      <div class="g4s-banner-titles">
+        <span class="g4s-eyebrow">Portal Corporativo</span>
+        <span class="g4s-banner-sub">ETL Control de Acceso · Symmetry &amp; BioStar X</span>
+      </div>
+    </div>
+
+    <div class="g4s-banner-right">
+      <div class="g4s-slogan">THERE FOR YOU<sup>TM</sup>,</div>
+      <div class="g4s-slogan-sub">Atendiendo y protegiendo a clientes, comunidades y personas en todo el mundo.</div>
+    </div>
+  </div>
+
   <header>
     <div>
-      <h1>ETL Symmetry</h1>
-      <div class="sub">CSV en Drive → Google Sheet "Transaccional" → BigQuery · <span id="ultima">cargando…</span></div>
+      <div class="head-eyebrow">Monitoreo Operativo &amp; BigQuery</div>
+      <h1>ETL Control de Acceso</h1>
+      <div class="sub">CSV (Symmetry / BioStar X) en Drive → Sheet "Transaccional" → BigQuery · <span id="ultima">cargando…</span></div>
       <div class="links" id="links"></div>
     </div>
     <div class="acciones">
@@ -154,10 +638,19 @@
     </div>
   </header>
 
-  <div id="contenido" class="cargando">Cargando información…</div>
+  <div id="contenido" class="cargando">
+    <div class="g4s-loader-wrap">
+      <div class="g4s-orbit-cw"></div>
+      <div class="g4s-orbit-ccw"></div>
+      <div class="g4s-orbit-dot"></div>
+    </div>
+    <div class="sub">Cargando información corporativa…</div>
+  </div>
 </div>
+
 <div id="toast" class="toast oculto"></div>
 <div id="tip" class="tip oculto"></div>
+<div class="portal-version">G4S · ETL v2.1</div>
 
 <script>
   const PASOS = ['Recibo', 'Organizo (Sheet)', 'Envío (BigQuery)', 'Consolido', 'Verifico', 'Limpio'];
@@ -244,7 +737,7 @@
     const nuevas = completados.reduce((t, x) => t + (+x.insertadas_bq || 0), 0);
     const pctCeldas = Math.min(100, D.celdas / D.limiteCeldas * 100);
     const cs = D.controlSemanal;
-    const semana = !cs ? `<div class="aviso neutro">📅 Aún no se ha hecho la primera revisión semanal (${esc(c.programacion)}).</div>`
+    const semana = !cs ? `<div class="aviso neutro">Aún no se ha hecho la primera revisión semanal (${esc(c.programacion)}).</div>`
       : cs.resultado === 'OK'
         ? `<div class="aviso ok">✓ <b>Archivo de la semana recibido.</b> ${esc(cs.mensaje.replace(/^CSV de la semana recibido:?\s*/, ''))} <span class="sub">· revisado ${esc(cs.fecha)}</span></div>`
         : `<div class="aviso warn">⚠ <b>No ha llegado el CSV de esta semana.</b> Se avisó ${cs.recordatorios > 1 ? cs.recordatorios + ' veces' : ''} a
@@ -253,13 +746,13 @@
            <span class="sub">· revisado ${esc(cs.fecha)}</span></div>`;
     const kpis = semana + `
       <div class="grid">
-        <div class="card kpi"><div class="l">Archivos completados</div><div class="v">${num(completados.length)}</div>
+        <div class="card kpi kpi-good"><div class="l">Archivos completados</div><div class="v">${num(completados.length)}</div>
           <div class="s">${num(cargas.length)} detectados en total</div></div>
-        <div class="card kpi"><div class="l">Transacciones nuevas en BigQuery</div><div class="v">${num(nuevas)}</div>
+        <div class="card kpi"><div class="l">Transacciones en BigQuery</div><div class="v">${num(nuevas)}</div>
           <div class="s">sumando todas las cargas</div></div>
-        <div class="card kpi"><div class="l">En cola / en curso</div><div class="v">${num(activos.length)}</div>
+        <div class="card kpi kpi-champagne"><div class="l">En cola / en curso</div><div class="v">${num(activos.length)}</div>
           <div class="s">Sheet Transaccional: ${num(D.filasTransaccional)} filas</div></div>
-        <div class="card kpi"><div class="l">Archivos con error</div><div class="v" style="color:${conError.length ? 'var(--crit)' : 'inherit'}">${num(conError.length)}</div>
+        <div class="card kpi ${conError.length ? 'kpi-red' : ''}"><div class="l">Archivos con error</div><div class="v" style="color:${conError.length ? 'var(--g4s-red)' : 'inherit'}">${num(conError.length)}</div>
           <div class="s">${conError.length ? 'ver pestaña Archivos → Reintentar' : 'sin pendientes'}</div></div>
         <div class="card kpi"><div class="l">Celdas usadas del Sheet</div><div class="v">${pctCeldas.toFixed(1)} %</div>
           <div class="s">${num(D.celdas)} de ${num(D.limiteCeldas)}</div><div class="barra"><i style="width:${pctCeldas}%"></i></div></div>
@@ -267,7 +760,7 @@
 
     const foco = activos.length ? (activos.find(x => x.estado !== 'RECIBIDO') || activos[activos.length - 1]) : cargas.find(x => x.estado === 'COMPLETADO' || x.estado === 'ERROR');
     const actual = foco ? tarjetaCarga(foco, !!activos.length) :
-      '<div class="card actual"><h2>Sin cargas todavía</h2><div class="sub">Cuando se suba un CSV a la carpeta, se procesará en la revisión del ' + esc(c.programacion) + ' (o pulse "Procesar ahora").</div></div>';
+      '<div class="card actual"><h2>Sin cargas todavía</h2><div class="sub">Cuando se suba un CSV (Symmetry o BioStar X) a la carpeta, se procesará en la revisión del ' + esc(c.programacion) + ' (o pulse "Procesar ahora").</div></div>';
 
     $('#contenido').className = '';
     $('#contenido').innerHTML = kpis + actual + `
@@ -289,7 +782,7 @@
       </div>
       <div id="panel-errores" class="panel">${tablaErrores(errores)}</div>
       <div id="panel-bigquery" class="panel">
-        <div class="filtros"><button id="btnBQ" onclick="consultarBQ()">Consultar BigQuery en vivo</button>
+        <div class="filtros"><button id="btnBQ" class="navy" onclick="consultarBQ()">Consultar BigQuery en vivo</button>
           <span class="sub" style="align-self:center">Consulta pequeña a la tabla <b>${esc(c.dataset)}.transacciones</b></span></div>
         <div id="bqRes">${bq ? '' : '<div class="card vacio">Pulse el botón para ver los totales actuales en BigQuery.</div>'}</div>
       </div>
@@ -316,26 +809,26 @@
     }).join('');
     const prog = r.estado === 'ORGANIZANDO' && +r.validas ? ` · ${Math.round(+r.progreso / +r.validas * 100)} % escrito` : '';
     return `<div class="card actual">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
         <div><h2>${enCurso ? 'Carga en curso' : 'Última carga'}: ${esc(r.archivo)}</h2>
           <div class="sub">Carga ${esc(r.id_carga)} · detectado ${esc(r.detectado_en)}${r.fin ? ' · terminó ' + esc(r.fin) : ''}${prog}</div></div>
         <span class="pill ${claseEstado(r.estado)}">${esc(AYUDA_ESTADO[r.estado] || r.estado)}</span>
       </div>
       <div class="pasos">${pasos}</div>
       <div class="datos">
-        <div><b>${num(r.filas_csv)}</b><span>filas crudas en el CSV</span></div>
-        <div><b>${num(r.transacciones)}</b><span>transacciones reconstruidas</span></div>
+        <div><b>${num(r.filas_csv)}</b><span>filas crudas CSV</span></div>
+        <div><b>${num(r.transacciones)}</b><span>transacciones</span></div>
         <div><b>${num(r.validas)}</b><span>válidas</span></div>
         <div><b>${num(r.rechazadas)}</b><span>rechazadas</span></div>
-        <div><b>${num(r.duplicadas_archivo)}</b><span>repetidas en el archivo</span></div>
+        <div><b>${num(r.duplicadas_archivo)}</b><span>repetidas CSV</span></div>
         <div><b>${num(r.sin_cedula)}</b><span>sin cédula</span></div>
-        <div><b>${num(r.insertadas_bq)}</b><span>nuevas en BigQuery</span></div>
+        <div><b>${num(r.insertadas_bq)}</b><span>nuevas BigQuery</span></div>
         <div><b>${num(r.ya_existian_bq)}</b><span>ya existían</span></div>
-        <div><b>${esc(r.fecha_min || '—')}</b><span>primera transacción</span></div>
-        <div><b>${esc(r.fecha_max || '—')}</b><span>última transacción</span></div>
+        <div><b>${esc(r.fecha_min || '—')}</b><span>primera fecha</span></div>
+        <div><b>${esc(r.fecha_max || '—')}</b><span>última fecha</span></div>
       </div>
       ${r.ultimo_mensaje ? `<div class="msg ${fallo ? 'crit' : ''}">${esc(r.ultimo_mensaje)}${fallo ?
-        ` <button class="mini" onclick="reintentar('${esc(r.id_carga)}')">Reintentar</button>` : ''}</div>` : ''}
+        ` <button class="mini primario" style="margin-left:8px" onclick="reintentar('${esc(r.id_carga)}')">Reintentar</button>` : ''}</div>` : ''}
     </div>`;
   }
 
@@ -352,7 +845,7 @@
         <td class="num">${num(r.insertadas_bq)}</td><td class="num">${num(r.ya_existian_bq)}</td>
         <td class="nw">${r.fecha_min ? esc(r.fecha_min.slice(0, 10)) + ' → ' + esc(r.fecha_max.slice(0, 10)) : '—'}</td>
         <td class="msgcol">${esc(r.ultimo_mensaje)}</td>
-        <td>${r.estado === 'ERROR' ? `<button class="mini" onclick="reintentar('${esc(r.id_carga)}')">Reintentar</button>` : ''}</td>
+        <td>${r.estado === 'ERROR' ? `<button class="mini primario" onclick="reintentar('${esc(r.id_carga)}')">Reintentar</button>` : ''}</td>
       </tr>`).join('') + '</tbody></table></div>';
   }
 
@@ -374,7 +867,7 @@
   function formatear(d) { try { return JSON.stringify(JSON.parse(d), null, 2); } catch (e) { return d; } }
 
   function tablaErrores(errores) {
-    if (!errores.length) return '<div class="card vacio">No hay errores de datos registrados. 👍</div>';
+    if (!errores.length) return '<div class="card vacio">No hay errores de datos registrados.</div>';
     return `<div class="sub" style="margin-bottom:8px">Filas del CSV (o del Sheet) que no se cargaron o que tienen advertencias. El CSV original nunca se modifica.</div>
       <div class="tabla"><table><thead><tr><th>Fecha</th><th>Archivo</th><th>Fila</th><th>Tipo</th><th>Detalle</th><th>Datos originales</th></tr></thead><tbody>` +
       errores.map(e => `<tr>
@@ -412,15 +905,15 @@
     $('#bqRes').innerHTML = `
       <div class="grid">
         <div class="card kpi"><div class="l">Transacciones en BigQuery</div><div class="v">${num(r.total)}</div></div>
-        <div class="card kpi"><div class="l">Personas (cédulas distintas)</div><div class="v">${num(r.personas)}</div>
+        <div class="card kpi kpi-champagne"><div class="l">Personas (cédulas distintas)</div><div class="v">${num(r.personas)}</div>
           <div class="s">${num(r.sinCedula)} transacciones sin cédula</div></div>
-        <div class="card kpi"><div class="l">Cargas consolidadas</div><div class="v">${num(r.cargas)}</div>
+        <div class="card kpi kpi-good"><div class="l">Cargas consolidadas</div><div class="v">${num(r.cargas)}</div>
           <div class="s">última: ${esc(r.ultimaCarga || '—')}</div></div>
-        <div class="card kpi"><div class="l">Datos desde / hasta</div><div class="v" style="font-size:15px;padding-top:8px">${esc((r.fechaMin || '—').slice(0, 10))} → ${esc((r.fechaMax || '—').slice(0, 10))}</div></div>
+        <div class="card kpi kpi-red"><div class="l">Datos desde / hasta</div><div class="v" style="font-size:17px;padding-top:6px">${esc((r.fechaMin || '—').slice(0, 10))} → ${esc((r.fechaMax || '—').slice(0, 10))}</div></div>
       </div>
       <div class="dos">
         <div class="card"><h2>Transacciones por día (últimos 30 días con datos)</h2>
-          <div class="leyenda"><span><i style="background:var(--series-1)"></i>Entradas</span><span><i style="background:var(--series-2)"></i>Salidas</span><span><i style="background:var(--muted)"></i>Otros</span></div>
+          <div class="leyenda"><span><i style="background:var(--series-1)"></i>Entradas</span><span><i style="background:var(--series-2)"></i>Salidas</span><span><i style="background:var(--champagne)"></i>Otros</span></div>
           ${r.dias.length ? `<div class="chart" id="chartDias">${cols}</div>
           <div class="ejes"><span>${esc(r.dias[0].dia)}</span><span>${esc(r.dias[r.dias.length - 1].dia)}</span></div>` : '<div class="vacio">Sin datos</div>'}
         </div>
@@ -433,9 +926,9 @@
     document.querySelectorAll('#chartDias .col').forEach(c => {
       c.onmousemove = ev => {
         const [dia, n, en, sa, ot] = c.dataset.tip.split('|');
-        tip.innerHTML = `<div>${esc(dia)}</div><div>Total <b>${num(n)}</b></div>
+        tip.innerHTML = `<div><b>${esc(dia)}</b></div><div>Total <b>${num(n)}</b></div>
           <div><span style="color:var(--series-1)">■</span> Entradas <b>${num(en)}</b></div>
-          <div><span style="color:var(--series-2)">■</span> Salidas <b>${num(sa)}</b></div>${+ot ? `<div>Otros <b>${num(ot)}</b></div>` : ''}`;
+          <div><span style="color:var(--series-2)">■</span> Salidas <b>${num(sa)}</b></div>${+ot ? `<div><span style="color:var(--champagne)">■</span> Otros <b>${num(ot)}</b></div>` : ''}`;
         tip.classList.remove('oculto');
         tip.style.left = Math.min(ev.clientX + 12, innerWidth - 170) + 'px';
         tip.style.top = (ev.clientY + 12) + 'px';
@@ -448,7 +941,7 @@
   function panelDatos() {
     return `
       <div class="aviso info">Consulta de solo lectura a <b>${esc(D.config.dataset)}.transacciones</b> en BigQuery, hecha con la cuenta de servicio del ETL.
-        Muestra primero lo más reciente. <div class="sub">Contiene datos personales (cédula y nombre): mantenga el portal en acceso "Solo yo".</div></div>
+        Muestra primero lo más reciente. <div class="sub">Contiene datos personales (cédula y nombre): mantenga el portal en acceso autorizado.</div></div>
       <div class="filtros-datos">
         <label class="campo">Desde<input type="date" data-k="desde"></label>
         <label class="campo">Hasta<input type="date" data-k="hasta"></label>
@@ -457,7 +950,7 @@
         <label class="campo">Lugar<input data-k="lugar" placeholder="contiene…" autocomplete="off"></label>
         <label class="campo">Sentido<select data-k="sentido"><option value="">Todos</option><option>ENTRADA</option><option>SALIDA</option><option>OTRO</option></select></label>
         <label class="campo">Archivo o carga<input data-k="archivo" placeholder="nombre del CSV…" autocomplete="off"></label>
-        <label class="campo">ID de transacción<input data-k="id" placeholder="19164765" inputmode="numeric" autocomplete="off"></label>
+        <label class="campo">ID de transacción<input data-k="id" placeholder="19164765 o 900…" inputmode="numeric" autocomplete="off"></label>
         <label class="campo">Mostrar<select data-k="limite"><option>50</option><option>100</option><option>200</option><option>500</option></select></label>
         <label class="campo"><span>&nbsp;</span><span class="chk"><input type="checkbox" data-k="sinCedula"> Solo sin cédula</span></label>
         <div class="campo"><span>&nbsp;</span><span class="btns"><button id="btnDatos" class="primario" onclick="buscarDatos()">Buscar</button>

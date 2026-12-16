@@ -1685,7 +1685,8 @@ function registrarCargaBQ_(reg) {
 // ============================================================================
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Portal')
-    .setTitle('Portal ETL Symmetry')
+    .setTitle('Portal ETL Control de Acceso · G4S')
+    .setFaviconUrl('https://www.g4s.com/favicon.ico')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
